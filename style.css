@@ -1,0 +1,259 @@
+/* gamesKN – statisch, ohne externe Abhängigkeiten.
+   Lesbarkeit zuerst: Überschriften in Rubik, Fließtext in Systemschrift.
+   Spielerische Akzente: Pixel-Bodensee im Hero (Inline-SVG, crispEdges), Pixel-Icons,
+   "Arcade"-Buttons mit harter Unterkante, Pixel-Schrift nur für kleine Labels. */
+
+@font-face { font-family: "Rubik"; src: url("fonts/rubik-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("fonts/rubik-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Rubik"; src: url("fonts/rubik-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Pixelify Sans"; src: url("fonts/pixelify-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Nacht am See (dunkel, Standard) */
+:root {
+  --bg: #14162e;
+  --bg-alt: #1a1d3b;
+  --card: #222650;
+  --ink: #f4f3ff;
+  --ink-soft: #c9cae8;
+  --grid: rgba(255, 255, 255, 0.035);
+  --line: #3d4385;
+  --shadow: #07081a;
+  --accent: #5ae8ad;      /* Grün: Links, Icons */
+  --accent-2: #ffc94a;    /* Gelb: Buttons */
+  --accent-3: #ff8aa5;    /* Pink: Deko */
+  --hl: #ffc94a;          /* Hervorhebung */
+  --btn-ink: #1b1733;
+  --footer: #0e1024;
+  --logo-games: #f4f3ff;
+  --logo-kn: #5ae8ad;
+
+  --sky: #1b1e44;
+  --stars: #fff6cf;
+  --clouds: transparent;
+  --sun: #f7e7a6;
+  --mount-back: #333c7a;
+  --snow: #9aa6e6;
+  --mount-front: #1f4f57;
+  --lake: #1d3f78;
+  --wave: #4f82d6;
+  --boat: #efe7d2;
+  --sail: #ff7a98;
+
+  --radius: 12px;
+  --font-head: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-px: "Pixelify Sans", ui-monospace, Menlo, monospace;
+}
+
+/* Tag am See (hell) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fdf9f1;
+    --bg-alt: #f4eee1;
+    --card: #ffffff;
+    --ink: #1a1730;
+    --ink-soft: #46425f;
+    --grid: rgba(26, 23, 48, 0.04);
+    --line: #1a1730;
+    --shadow: #1a1730;
+    --accent: #0c6e48;
+    --accent-2: #ffc94a;
+    --accent-3: #b02a55;
+    --hl: #a3330a;
+    --btn-ink: #1a1730;
+    --footer: #efe7d5;
+    --logo-games: #1a1730;
+    --logo-kn: #0c6e48;
+
+    --sky: #b5e2ff;
+    --stars: transparent;
+    --clouds: #ffffff;
+    --sun: #ffd23f;
+    --mount-back: #8597d0;
+    --snow: #ffffff;
+    --mount-front: #4e9e6a;
+    --lake: #3b8fd8;
+    --wave: #b3e1ff;
+    --boat: #5a3b2a;
+    --sail: #ffffff;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+main { flex: 1 0 auto; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.narrow { max-width: 680px; }
+.center { text-align: center; }
+
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0 0 0.6em; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--hl); }
+
+/* Header mit Logo */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--line);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.logo { height: 42px; width: auto; display: block; overflow: visible; }
+.logo-games { fill: var(--logo-games); }
+.logo-kn { fill: var(--logo-kn); }
+
+/* Buttons: griffige Arcade-Taste mit harter Unterkante */
+.btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 13px 26px;
+  border: 2px solid var(--btn-ink);
+  border-radius: 12px;
+  background: var(--accent-2); color: var(--btn-ink);
+  font-family: var(--font-head); font-weight: 700; font-size: 1.08rem;
+  text-decoration: none;
+  box-shadow: 0 5px 0 0 var(--btn-ink);
+  transition: transform .08s ease, box-shadow .08s ease, filter .1s;
+}
+.btn:hover { color: var(--btn-ink); filter: brightness(1.05); transform: translateY(-1px); box-shadow: 0 6px 0 0 var(--btn-ink); }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 0 var(--btn-ink); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.btn-small { padding: 6px 16px; font-size: 0.95rem; box-shadow: 0 3px 0 0 var(--btn-ink); }
+.btn-small:active { transform: translateY(2px); box-shadow: 0 1px 0 0 var(--btn-ink); }
+.icon { width: 24px; height: 24px; }
+
+/* Hero mit Pixel-Bodensee */
+.hero {
+  position: relative;
+  background: var(--sky);
+  padding-top: clamp(48px, 9vw, 96px);
+  overflow: hidden;
+}
+.hero-text { position: relative; z-index: 1; }
+.tag {
+  display: inline-block;
+  font-family: var(--font-head); font-weight: 500; font-size: 0.92rem; letter-spacing: 0.02em;
+  background: var(--card); color: var(--ink);
+  border: 2px solid var(--line); border-radius: 999px;
+  padding: 3px 14px; margin-bottom: 26px;
+}
+.hl { color: var(--hl); }
+.cursor {
+  display: inline-block; width: 0.42em; height: 0.78em; margin-left: 0.1em;
+  background: var(--accent); vertical-align: -0.04em;
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.lead { font-size: clamp(1.05rem, 2.2vw, 1.22rem); max-width: 640px; }
+.cta-row { margin: 30px 0 18px; }
+.hint { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 0; }
+@media (prefers-color-scheme: light) { .hero .hint { color: var(--ink); } }
+
+/* Text und Berge dürfen sich nicht überlappen: Szene beginnt erst unter dem Hinweistext */
+.hero-text { padding-bottom: clamp(20px, 4vw, 40px); }
+.scene {
+  display: block; width: 100%;
+  height: clamp(150px, 27.5vw, 340px);
+}
+.sc-sky { fill: var(--sky); }
+.sc-stars { fill: var(--stars); }
+.sc-clouds { fill: var(--clouds); }
+.sc-sun { fill: var(--sun); }
+.sc-back { fill: var(--mount-back); }
+.sc-snow { fill: var(--snow); }
+.sc-front { fill: var(--mount-front); }
+.sc-lake { fill: var(--lake); }
+.sc-wave { fill: var(--wave); }
+.sc-mast { fill: var(--boat); }
+.sc-sail { fill: var(--sail); }
+.sc-boat { animation: bob 2.4s steps(2) infinite; }
+@keyframes bob { 50% { transform: translateY(1px); } }
+
+/* Sections */
+.section { padding: clamp(56px, 9vw, 96px) 0; }
+.section-alt { background: var(--bg-alt); border-block: 2px solid var(--line); }
+.section h2::before {
+  content: ""; display: inline-block;
+  width: 0.36em; height: 0.36em; margin-right: 0.5em; vertical-align: 0.14em;
+  background: var(--accent-3);
+  box-shadow: 0.1em 0.1em 0 var(--accent-2);
+}
+.center h2::before { display: none; }
+
+.cards { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.card, .event {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 5px 5px 0 0 var(--shadow);
+}
+.card { padding: 26px 24px 24px; transition: transform .12s ease, box-shadow .12s ease; }
+.card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 0 var(--shadow); }
+.card h3 { margin-bottom: 0.4em; }
+.card p { margin: 0; color: var(--ink-soft); }
+.px-icon { display: block; height: 36px; width: auto; margin-bottom: 18px; }
+.i-main { fill: var(--accent); }
+.i-acc { fill: var(--accent-3); }
+
+.events { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.event {
+  padding: 22px 24px;
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center;
+}
+.event h3, .event p { grid-column: 1 / -1; }
+.event h3 { margin: 8px 0 4px; }
+.event p { margin: 0; color: var(--ink-soft); }
+.badge {
+  font-family: var(--font-px); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;
+  background: var(--accent); color: var(--btn-ink);
+  border-radius: 6px; padding: 1px 10px;
+}
+@media (prefers-color-scheme: light) { .badge { color: #ffffff; } }
+.event time { font-family: var(--font-head); font-weight: 700; color: var(--hl); }
+
+.press-start {
+  font-family: var(--font-px); font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em;
+  color: var(--accent-3); margin-bottom: 0.3em;
+  animation: blink 1.6s steps(1) infinite;
+}
+.center .btn { margin-top: 12px; }
+
+/* Unterseiten */
+.page { padding: 48px 0 72px; }
+.page h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.page h2 { font-size: 1.3rem; margin-top: 1.6em; }
+
+/* Footer */
+.site-footer {
+  background: var(--footer);
+  border-top: 2px solid var(--line);
+  padding: 24px 0; color: var(--ink-soft); font-size: 0.92rem;
+}
+.footer-inner { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
+.footer-inner nav { display: flex; gap: 20px; }
+.footer-inner a { color: var(--ink-soft); }
+.footer-inner a:hover { color: var(--hl); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
