@@ -8,6 +8,7 @@ Hintergrund (Plattformen, Domain, Hosting, Ausrichtung) steht in der Wissensbasi
 
 - `index.html` – One-Pager: Hero mit Discord-Link, Was wir machen, Demnächst (Events), Mach mit
 - `impressum.html`, `datenschutz.html` – Pflichtseiten (noindex)
+- `big-cheese-privacy.html` – Datenschutzerklärung (Englisch) für das Spiel Big Cheese: Lactose Survivor, im Spiel und auf Steam verlinkt (noindex)
 - `style.css` – gesamtes Styling (Rubik + Pixel-Akzente; Nacht/Tag am See nach Systemeinstellung, Animationen respektieren prefers-reduced-motion)
 - `favicon.svg` – Logo A als quadratisches Icon
 - `assets/` – Logo A als SVG (dunkel/hell, breit und quadratisch), `logo-a-inline.svg.txt` (Header-Fassung mit CSS-Variablen), `discord-icon-512.png` (Discord-Server-Icon)
