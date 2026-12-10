@@ -8,7 +8,6 @@ Hintergrund (Plattformen, Domain, Hosting, Ausrichtung) steht in der Wissensbasi
 
 - `index.html` – One-Pager: Hero mit Discord-Link, Was wir machen, Demnächst (Events), Mach mit
 - `impressum.html`, `datenschutz.html` – Pflichtseiten (noindex)
-- `big-cheese-privacy.html` – Weiterleitung auf https://krauthead.de/big-cheese/privacy.html (seit 10.12.2026; die Datenschutzerklärung von Big Cheese liegt jetzt auf der Krauthead-Website, ältere Builds und Links zeigen noch hierher)
 - `style.css` – gesamtes Styling (Rubik + Pixel-Akzente; Nacht/Tag am See nach Systemeinstellung, Animationen respektieren prefers-reduced-motion)
 - `favicon.svg` – Logo A als quadratisches Icon
 - `assets/` – Logo A als SVG (dunkel/hell, breit und quadratisch), `logo-a-inline.svg.txt` (Header-Fassung mit CSS-Variablen), `discord-icon-512.png` (Discord-Server-Icon)
